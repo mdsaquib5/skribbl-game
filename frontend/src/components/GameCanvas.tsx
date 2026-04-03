@@ -5,7 +5,7 @@ import useGameStore from '../store/useGameStore';
 const GameCanvas = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const fabricCanvasRef = useRef<fabric.Canvas | null>(null);
-    const { socket, roomId, currentDrawerId, word, isGameStarted, wordLength } = useGameStore();
+    const { socket, roomId, currentDrawerId, word, isGameStarted, wordLength, isRoundOver, revealedWord, players } = useGameStore();
 
     const isDrawer = socket?.id === currentDrawerId;
 
@@ -155,9 +155,36 @@ const GameCanvas = () => {
                 <canvas ref={canvasRef} />
             </div>
 
-            {!isGameStarted && (
+            {!isGameStarted && !isRoundOver && (
                 <div className="absolute inset-0 top-20 bg-black/80 backdrop-blur-sm rounded-xl flex items-center justify-center text-white text-3xl font-bold uppercase tracking-tighter z-10 border border-slate-800">
                     Waiting for Host...
+                </div>
+            )}
+
+            {isRoundOver && (
+                <div className="absolute inset-0 top-20 bg-slate-900/95 backdrop-blur-md rounded-xl flex flex-col items-center justify-center text-white z-20 border border-slate-700 p-8 shadow-[0_0_50px_-15px_rgba(34,197,94,0.3)]">
+                    <div className="text-center mb-8 bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50 backdrop-blur-xl scale-110">
+                        <span className="text-[10px] uppercase tracking-[0.4em] text-slate-500 font-black mb-2 block">The word was</span>
+                        <h2 className="text-6xl font-black text-green-500 italic uppercase tracking-tighter drop-shadow-lg">{revealedWord}</h2>
+                    </div>
+                    
+                    <div className="w-full max-w-sm bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div className="bg-slate-950 p-3 text-[9px] uppercase font-black tracking-widest text-slate-500 text-center border-b border-slate-800">
+                            Current Standings
+                        </div>
+                        <div className="p-4 space-y-2">
+                            {[...players].sort((a,b) => b.score - a.score).slice(0, 5).map((p, i) => (
+                                <div key={i} className={`flex justify-between items-center p-3 rounded-xl border transition-all ${p.id === socket?.id ? "bg-green-500/10 border-green-500/30" : "bg-slate-800/40 border-slate-700/30"}`}>
+                                    <span className={`font-bold ${p.id === socket?.id ? "text-green-400" : "text-slate-400"} text-sm truncate max-w-[120px]`}>{p.name} {p.id === socket?.id ? "(You)" : ""}</span>
+                                    <span className="font-black text-white text-lg tracking-tighter">{p.score}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="mt-8 flex items-center gap-3 bg-slate-800/50 px-6 py-2 rounded-full border border-slate-700/50">
+                        <div className="w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
+                        <span className="text-[9px] uppercase font-black tracking-widest text-slate-400">Preparing next round...</span>
+                    </div>
                 </div>
             )}
         </div>

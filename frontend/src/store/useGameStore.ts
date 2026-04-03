@@ -18,6 +18,8 @@ interface GameState {
   timer: number;
   messages: any[];
   winner: any | null;
+  isRoundOver: boolean;
+  revealedWord: string;
 
   setPlayerInfo: (data: { username: string; roomId: string; userId: string }) => void;
   initializeSocket: () => Socket;
@@ -35,6 +37,8 @@ const useGameStore = create<GameState>((set) => ({
   socket: null,
   players: [],
   isGameStarted: false,
+  isRoundOver: false,
+  revealedWord: '',
   currentDrawerId: '',
   currentDrawerName: '',
   round: 0,

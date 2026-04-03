@@ -14,7 +14,7 @@ const Game = () => {
       return <JoinRoomScreen />;
     case isLobby:
       return <LobbyScreen />;
-    case winner:
+    case !!winner:
       return <WinnerScreen />;
     default:
       return <GameplayScreen />;

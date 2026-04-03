@@ -114,6 +114,8 @@ const GameProvider: FC<{ children: ReactNode }> = ({ children }) => {
         round: data.round,
         wordLength: data.wordLength,
         word: "",
+        isRoundOver: false,
+        revealedWord: "",
       });
 
       addMessage({
@@ -145,7 +147,11 @@ const GameProvider: FC<{ children: ReactNode }> = ({ children }) => {
     });
 
     socket.on(EVENTS.ROUND_END, (data) => {
-      updateGameState({ players: data.scores });
+      updateGameState({ 
+        players: data.scores,
+        isRoundOver: true,
+        revealedWord: data.word
+      });
 
       addMessage({
         system: true,

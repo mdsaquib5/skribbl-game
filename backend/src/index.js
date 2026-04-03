@@ -7,22 +7,30 @@ import { setupSocketHandlers } from "./sockets/socketHandlers.js";
 const app = express();
 const server = http.createServer(app);
 
-const allowOrigin = [
+const allowedOrigins = [
   "https://skribbl-game.vercel.app",
   "http://localhost:3000"
 ];
 
-app.use(cors({
-  origin: allowOrigin
-}));
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+};
+
+app.use(cors(corsOptions));
 
 
 app.use(express.json());
 
 const io = new Server(server, {
-  cors: {
-    origin: allowOrigin
-  },
+  cors: corsOptions,
 });
 
 

@@ -7,7 +7,10 @@ import { setupSocketHandlers } from "./sockets/socketHandlers.js";
 const app = express();
 const server = http.createServer(app);
 
-const allowOrigin = ["https://skribbl-theta.vercel.app", "http://localhost:3000"];
+const allowOrigin = [
+  "https://skribbl-game.vercel.app",
+  "http://localhost:3000"
+];
 
 app.use(cors({
   origin: allowOrigin
@@ -41,18 +44,18 @@ app.post("/create-room", (req, res) => {
   const roomId = Math.random().toString(36).substring(2, 9);
   const userId = Math.random().toString(36).substring(2, 9);
 
-  
+
   rooms[roomId] = {
-    players: [], 
-    currentDrawer: null, 
+    players: [],
+    currentDrawer: null,
     drawerIndex: -1,
-    word: "", 
-    round: 0, 
-    maxRounds: 3, 
-    isGameStarted: false, 
-    timer: 60, 
-    timerInterval: null, 
-    pointsGuessed: 0 
+    word: "",
+    round: 0,
+    maxRounds: 3,
+    isGameStarted: false,
+    timer: 60,
+    timerInterval: null,
+    pointsGuessed: 0
   };
 
   console.log('room created with id', roomId);
